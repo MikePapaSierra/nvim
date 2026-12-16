@@ -262,15 +262,13 @@ return {
 			{ "gcO", desc = "Comment Line Above" },
 			{ "gcA", desc = "Comment End of Line" },
 
-			-- AI/Copilot
-			{ "<leader>a", group = "AI/Copilot" },
-			{ "<leader>ae", "<cmd>CopilotChatExplain<cr>", desc = "Explain Code" },
-			{ "<leader>ar", "<cmd>CopilotChatReview<cr>", desc = "Review Code" },
-			{ "<leader>af", "<cmd>CopilotChatFix<cr>", desc = "Fix Code" },
-			{ "<leader>ao", "<cmd>CopilotChatOptimize<cr>", desc = "Optimize Code" },
-			{ "<leader>ad", "<cmd>CopilotChatDocs<cr>", desc = "Generate Docs" },
-			{ "<leader>at", "<cmd>CopilotChatTests<cr>", desc = "Generate Tests" },
-			{ "<leader>ac", "<cmd>CopilotChatCommit<cr>", desc = "Generate Commit Message" },
+			-- Avante (AI pair programmer) — avante.nvim sets its own <leader>a* keymaps
+			-- via `auto_set_keymaps = true` (ask/edit/refresh/focus/stop/toggle.*/files.*/
+			-- select_model/select_history/...); this just labels the group for the
+			-- which-key menu. See lua/plugins/avante.lua.
+			-- CopilotChat already has its own non-colliding <leader>cc* scheme defined
+			-- directly in lua/plugins/copilotchat.lua, so it doesn't need an entry here.
+			{ "<leader>a", group = "Avante" },
 
 			-- OpenCode agent (see <leader>o for Obsidian/vault memory)
 			{ "<leader>A", group = "OpenCode" },
