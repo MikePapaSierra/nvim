@@ -1,0 +1,1 @@
+/home/mps/opencode/integrations/nvim/opencode.lua

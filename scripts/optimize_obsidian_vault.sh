@@ -5,7 +5,7 @@
 # │ Optimizes your personalObsidianVault structure for enhanced productivity   │
 # ╰─────────────────────────────────────────────────────────────────────────────╯
 
-VAULT_PATH="/home/mps/second-brain/vaults/personal-obsidian-vault"
+VAULT_PATH="/home/mps/Vaults/MikePapaSierra"
 
 echo "🚀 Optimizing Obsidian Vault Structure..."
 
