@@ -460,14 +460,18 @@ snippet("awslambda", {
 
 ### Obsidian.nvim
 
-**Purpose**: Three-domain personal knowledge management  
-**Status**: ✅ Active  
+**Purpose**: Personal knowledge management, and long-term memory for the OpenCode agent
+**Status**: ✅ Active
 **Configuration**: `lua/plugins/obsidian.lua`
+**Vault**: `~/Vaults/MikePapaSierra` (Obsidian Sync)
+**Guide**: `lua/config/obsidian-guide.md` — read this for the full human/agent split
 
-#### Three-Domain System
-1. **Personal**: Private thoughts, ideas, journal
-2. **Professional**: Work notes, meetings, projects
-3. **Hobby**: Interests, learning, side projects
+#### Domains
+1. **Private** (`01-private/`): never read by knowledge agents
+2. **Professional** (`02-professional/`): career knowledge, kb/, reference/
+3. **Hobby** (`03-hobby/`): DIY, electronics, homelab, aviation, etc.
+4. **Agent memory** (`inbox/ai-drafts/`): OpenCode's own durable-knowledge
+   drafts and decision history, always unreviewed until a human promotes them
 
 #### Features
 - **Daily Notes**: Automatic daily note creation
@@ -475,39 +479,58 @@ snippet("awslambda", {
 - **Link Navigation**: Wiki-style linking
 - **Search**: Full-text note search
 - **Tags**: Organizational tagging system
-- **Vault Management**: Multiple vault support
+- **Human/agent split**: `classification` + `authorship` frontmatter enforce
+  which notes an agent may read broadly and which it may write to at all —
+  see `KNOWLEDGE_POLICY.md` in the vault
 
 #### Key Commands
-- `<leader>on` - New note
-- `<leader>ot` - Today's daily note
-- `<leader>oy` - Yesterday's daily note
-- `<leader>os` - Search notes
-- `<leader>ob` - Browse notes
-- `<leader>onp` - New personal note
-- `<leader>onw` - New professional note
-- `<leader>onh` - New hobby note
-- `<leader>oa` - Open Agents (AI notes) folder
+- `<leader>on` - New note · `<leader>oo` - Open note · `<leader>oq` - Quick switch
+- `<leader>ot` / `oy` / `oT` - Today / Yesterday / Tomorrow's daily note
+- `<leader>os` - Search notes · `<leader>ob` - Backlinks
+- `<leader>oi` - Inbox · `<leader>oD` - Dashboard
+- `<leader>op` / `oh` - Professional / Hobby dashboard
+- `<leader>oa` - AI drafts inbox (agent memory review queue)
+- `<leader>oH` - AI decision-history index
+- `<leader>oP` - Knowledge policy · `<leader>oC` - Agent context (CLAUDE.md)
+- `<leader>oV` - Public knowledge index
+- `<leader>Aa` / `As` - Ask / select an OpenCode action (see opencode.nvim below)
 
 #### Templates
-Located in `/home/mps/second-brain/vaults/personal-obsidian-vault/templates/`:
-- `TPL_Daily.md` - Daily note template
-- `TPL_Private.md` - Personal note template
-- `TPL_Professional.md` - Work note template
-- `TPL_Hobby.md` - Hobby note template
-- `TPL_Health.md` - Health tracking template
+Located in `~/Vaults/MikePapaSierra/templates/`:
+- `TPL_Daily.md`, `TPL_Private.md`, `TPL_Professional.md`,
+  `TPL_Hobby_Project.md`, `TPL_KnowledgeNote.md`, `TPL_Quick_Capture.md`
 
 #### Directory Structure
 ```
-personal-obsidian-vault/
+MikePapaSierra/
+├── CLAUDE.md, KNOWLEDGE_POLICY.md   # Agent context & rules
 ├── 00-daily/          # Daily notes
-├── 01-private/        # Private domain
-├── 02-professional/   # Work domain
+├── 01-private/        # Private domain (off-limits to agents)
+├── 02-professional/   # Work/knowledge domain
 ├── 03-hobby/          # Interest domain
 ├── inbox/             # Quick capture / unsorted
+│   └── ai-drafts/     # Agent-authored memory, pending human review
+├── public/            # Human-reviewed, broadly agent-retrievable knowledge
 ├── templates/         # Note templates
 ├── assets/            # Images and attachments
 └── archive/           # Historical notes
 ```
+
+---
+
+### opencode.nvim
+
+**Purpose**: Drive the OpenCode agent from inside NeoVim
+**Status**: ✅ Active
+**Configuration**: `lua/plugins/opencode.lua` (symlink to
+`~/opencode/integrations/nvim/opencode.lua`)
+
+#### Key Commands
+- `<leader>Aa` - Ask OpenCode about the current buffer/selection
+- `<leader>As` - Select an OpenCode action
+
+Kept under a separate `<leader>A` group (not `<leader>o`) to avoid clashing
+with Obsidian's keymaps.
 
 ---
 

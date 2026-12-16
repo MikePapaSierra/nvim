@@ -272,6 +272,9 @@ return {
 			{ "<leader>at", "<cmd>CopilotChatTests<cr>", desc = "Generate Tests" },
 			{ "<leader>ac", "<cmd>CopilotChatCommit<cr>", desc = "Generate Commit Message" },
 
+			-- OpenCode agent (see <leader>o for Obsidian/vault memory)
+			{ "<leader>A", group = "OpenCode" },
+
 			-- Go specific (if applicable)
 			{ "<leader>G", group = "Go" },
 			{ "<leader>Gr", "<cmd>GoRun<cr>", desc = "Run Go File" },
@@ -310,11 +313,17 @@ return {
 			{ "<leader>ol", "<cmd>ObsidianLinks<cr>", desc = "Show Links" },
 			{ "<leader>oe", "<cmd>ObsidianExtractNote<cr>", desc = "Extract Note" },
 			{ "<leader>oc", "<cmd>ObsidianToggleCheckbox<cr>", desc = "Toggle Checkbox" },
-			{ "<leader>oi", "<cmd>edit ~/second-brain/vaults/personal-obsidian-vault/inbox<cr>", desc = "Open Inbox" },
-			{ "<leader>oD", "<cmd>edit ~/second-brain/vaults/personal-obsidian-vault/Dashboard.md<cr>", desc = "Main Dashboard" },
-			{ "<leader>op", "<cmd>edit ~/second-brain/vaults/personal-obsidian-vault/02-professional/Professional Dashboard.md<cr>", desc = "Professional Dashboard" },
-			{ "<leader>oh", "<cmd>edit ~/second-brain/vaults/personal-obsidian-vault/03-hobby/Hobby Dashboard.md<cr>", desc = "Hobby Dashboard" },
-			{ "<leader>oa", "<cmd>edit ~/second-brain/agents<cr>", desc = "Open Agents (AI notes)" },
+			{ "<leader>oi", "<cmd>edit ~/Vaults/MikePapaSierra/inbox<cr>", desc = "Open Inbox" },
+			{ "<leader>oD", "<cmd>edit ~/Vaults/MikePapaSierra/Dashboard.md<cr>", desc = "Main Dashboard" },
+			{ "<leader>op", "<cmd>edit ~/Vaults/MikePapaSierra/02-professional/Professional Dashboard.md<cr>", desc = "Professional Dashboard" },
+			{ "<leader>oh", "<cmd>edit ~/Vaults/MikePapaSierra/03-hobby/Hobby Dashboard.md<cr>", desc = "Hobby Dashboard" },
+
+			-- Human/agent memory split (see KNOWLEDGE_POLICY.md)
+			{ "<leader>oa", "<cmd>edit ~/Vaults/MikePapaSierra/inbox/ai-drafts<cr>", desc = "AI Drafts Inbox (unreviewed)" },
+			{ "<leader>oH", "<cmd>edit ~/Vaults/MikePapaSierra/inbox/ai-drafts/decision-history/INDEX.md<cr>", desc = "AI Decision History Index" },
+			{ "<leader>oP", "<cmd>edit ~/Vaults/MikePapaSierra/KNOWLEDGE_POLICY.md<cr>", desc = "Knowledge Policy" },
+			{ "<leader>oC", "<cmd>edit ~/Vaults/MikePapaSierra/CLAUDE.md<cr>", desc = "AI Agent Context (CLAUDE.md)" },
+			{ "<leader>oV", "<cmd>edit ~/Vaults/MikePapaSierra/public/README.md<cr>", desc = "Public Knowledge (agent-readable)" },
 
 			-- Quick actions
 			{ "<leader>q", group = "Quit" },

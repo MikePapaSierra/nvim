@@ -31,7 +31,7 @@ return {
 		workspaces = {
 			{
 				name = "personal",
-				path = "~/second-brain/vaults/personal-obsidian-vault",
+				path = "~/Vaults/MikePapaSierra",
 				overrides = {
 					notes_subdir = "inbox",
 				},
