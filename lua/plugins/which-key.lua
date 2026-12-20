@@ -311,17 +311,20 @@ return {
 			{ "<leader>ol", "<cmd>ObsidianLinks<cr>", desc = "Show Links" },
 			{ "<leader>oe", "<cmd>ObsidianExtractNote<cr>", desc = "Extract Note" },
 			{ "<leader>oc", "<cmd>ObsidianToggleCheckbox<cr>", desc = "Toggle Checkbox" },
-			{ "<leader>oi", "<cmd>edit ~/Vaults/MikePapaSierra/inbox<cr>", desc = "Open Inbox" },
-			{ "<leader>oD", "<cmd>edit ~/Vaults/MikePapaSierra/Dashboard.md<cr>", desc = "Main Dashboard" },
-			{ "<leader>op", "<cmd>edit ~/Vaults/MikePapaSierra/02-professional/Professional Dashboard.md<cr>", desc = "Professional Dashboard" },
-			{ "<leader>oh", "<cmd>edit ~/Vaults/MikePapaSierra/03-hobby/Hobby Dashboard.md<cr>", desc = "Hobby Dashboard" },
+			-- Vault hubs (three-area layout, see README.md in the vault)
+			{ "<leader>oS", "<cmd>edit ~/Vaults/MikePapaSierra/START.md<cr>", desc = "START page" },
+			{ "<leader>o1", "<cmd>edit ~/Vaults/MikePapaSierra/10-private/Private.md<cr>", desc = "Private" },
+			{ "<leader>o2", "<cmd>edit ~/Vaults/MikePapaSierra/20-professional/Professional.md<cr>", desc = "Professional" },
+			{ "<leader>o3", "<cmd>edit ~/Vaults/MikePapaSierra/30-projects/Projects.md<cr>", desc = "Projects" },
+			{ "<leader>oi", "<cmd>edit ~/Vaults/MikePapaSierra/00-inbox<cr>", desc = "Inbox" },
+			{ "<leader>oR", "<cmd>edit ~/Vaults/MikePapaSierra/README.md<cr>", desc = "Vault README" },
 
-			-- Human/agent memory split (see KNOWLEDGE_POLICY.md)
-			{ "<leader>oa", "<cmd>edit ~/Vaults/MikePapaSierra/inbox/ai-drafts<cr>", desc = "AI Drafts Inbox (unreviewed)" },
-			{ "<leader>oH", "<cmd>edit ~/Vaults/MikePapaSierra/inbox/ai-drafts/decision-history/INDEX.md<cr>", desc = "AI Decision History Index" },
-			{ "<leader>oP", "<cmd>edit ~/Vaults/MikePapaSierra/KNOWLEDGE_POLICY.md<cr>", desc = "Knowledge Policy" },
-			{ "<leader>oC", "<cmd>edit ~/Vaults/MikePapaSierra/CLAUDE.md<cr>", desc = "AI Agent Context (CLAUDE.md)" },
-			{ "<leader>oV", "<cmd>edit ~/Vaults/MikePapaSierra/public/README.md<cr>", desc = "Public Knowledge (agent-readable)" },
+			-- Agent long-term memory (see KNOWLEDGE_POLICY.md)
+			{ "<leader>oa", "<cmd>edit ~/Vaults/MikePapaSierra/ai/README.md<cr>", desc = "Agent memory (current state)" },
+			{ "<leader>oj", function() vim.cmd("edit ~/Vaults/MikePapaSierra/ai/journal/" .. os.date("%Y-%m-%d") .. ".md") end, desc = "Agent journal (today)" },
+			{ "<leader>oH", "<cmd>edit ~/Vaults/MikePapaSierra/ai/decisions/INDEX.md<cr>", desc = "Agent decision log" },
+			{ "<leader>oP", "<cmd>edit ~/Vaults/MikePapaSierra/KNOWLEDGE_POLICY.md<cr>", desc = "Knowledge policy" },
+			{ "<leader>oC", "<cmd>edit ~/Vaults/MikePapaSierra/AGENTS.md<cr>", desc = "Agent instructions (AGENTS.md)" },
 
 			-- Quick actions
 			{ "<leader>q", group = "Quit" },

@@ -33,14 +33,14 @@ return {
 				name = "personal",
 				path = "~/Vaults/MikePapaSierra",
 				overrides = {
-					notes_subdir = "inbox",
+					notes_subdir = "00-inbox",
 				},
 			},
 		},
 
 		-- Daily notes configuration
 		daily_notes = {
-			folder = "00-daily",
+			folder = "10-private/daily",
 			date_format = "%Y-%m-%d",
 			alias_format = "%B %-d, %Y",
 			default_tags = { "daily-notes" },
@@ -271,7 +271,7 @@ return {
 			-- The default folder to place images in via `:ObsidianPasteImg`.
 			-- If this is a relative path it will be interpreted as relative to the vault root.
 			-- You can always override this per-image by passing a full path to the command instead of just a filename.
-			img_folder = "assets/imgs",  -- This is the default
+			img_folder = "attachments",
 
 			-- Optional, customize the default name or prefix when pasting images via `:ObsidianPasteImg`.
 			---@return string
