@@ -1,79 +1,67 @@
-# Obsidian Vault: Human/Agent Knowledge Split
+# Obsidian Vault: one vault for me and my agents
 
-The vault is `~/Vaults/MikePapaSierra` (Obsidian Sync, no git). It is both a
-personal knowledge base and the persistent long-term memory for AI agents
-(OpenCode), split cleanly into human-authored and agent-authored content.
+The vault is `~/Vaults/MikePapaSierra` (Obsidian Sync, no git). It is my single personal knowledge
+base and the long-term memory of my AI agents (OpenCode, Claude Code, GitHub Copilot). The full
+overview lives in the vault's `README.md` (`<leader>oR`).
 
 ## 📁 Folder Structure
 
 ```text
 ~/Vaults/MikePapaSierra/
-├── CLAUDE.md               # Agent context — read this first
-├── KNOWLEDGE_POLICY.md     # Confidentiality, authorship, review rules
-├── 00-daily/               # Daily notes (YYYY-MM-DD.md)
-├── 01-private/             # Family, finance, home — never read by knowledge agents
-├── 02-professional/        # Career knowledge (kb/, reference/, projects/...)
-├── 03-hobby/               # DIY, electronics, homelab, aviation-atc, lego...
-├── inbox/                  # Default capture point
-│   └── ai-drafts/          #   AGENT MEMORY — the only place agents write besides public/
-│       └── decision-history/  # Durable decisions/preferences, pending human review
-├── public/                 # Human-reviewed, vendor-neutral knowledge agents may cite broadly
-├── archive/                # Retired / legacy notes
-└── templates/              # TPL_* note templates
+├── START.md            # Start page: "Now" tasks per area, GitHub issues, active projects, recent
+├── README.md           # Structure, configuration, AI usage
+├── AGENTS.md           # Agent instructions (CLAUDE.md only imports it)
+├── KNOWLEDGE_POLICY.md # Classification, autonomy, authorship
+├── 00-inbox/           # Quick capture (new notes from obsidian.nvim land here)
+├── 10-private/         # home, car, kids, family, finance, health, admin, hobby, daily/, archive/
+├── 20-professional/    # non-employer knowledge: knowledge/, reference/, learning/, certifications/
+├── 30-projects/        # home-diy/, electronics/, 3d-printing/, it-cloud-ai/, ideas/
+├── ai/                 # Agent memory: README.md (current state), journal/, decisions/
+├── templates/          # TPL_* note templates
+└── attachments/        # Images and files
 ```
 
-## 🧠 The human/agent split
+Each area has an index note (`Private`, `Professional`, `Projects`) and a tasks note whose
+`## Now` section is embedded on START.
 
-- **Human side**: everything you write directly — `00-daily/`, `01-private/`,
-  the reviewed parts of `02-professional/` and `03-hobby/`, and anything with
-  `authorship: human`. Agents never write here directly.
-- **Agent side**: `inbox/ai-drafts/**`, always `authorship: ai-draft`. This is
-  where OpenCode's knowledge-curator drops durable facts, decisions, and
-  preferences it picks up during work — unreviewed, clearly marked, and
-  never presented as accepted.
-- **Promotion**: only a human can move/edit a draft into `02-professional/`,
-  `reference/`, or `public/` and change `authorship` to
-  `human-reviewed-ai-assisted`. See `KNOWLEDGE_POLICY.md` for the full rules.
-- **Retrieval scope**: only `public/**` with `classification: public` is used
-  for broad agent retrieval. A note without `classification` is treated as
-  `personal-private` (fail closed).
+## 🧠 How agents use it
 
-Frontmatter on every note: `title`, `type`, `tags`, `date`, `classification`,
-`authorship`, `ai_assistance`.
+- Agents work **autonomously**: they create, edit, move, and merge notes without asking.
+- Every session is logged in `ai/journal/YYYY-MM-DD.md` (Done / Why / Open), durable decisions go
+  to `ai/decisions/`, and `ai/README.md` keeps the current state and open threads.
+- `classification` only controls what may **leave** the vault (web searches, commits, PRs):
+  `internal` and `personal-private` never do. No employer content in this vault.
 
 ## ⚡ Obsidian.nvim commands (`<leader>o...`)
 
 Core (from `obsidian.nvim`):
 - `<leader>on` New note · `<leader>oo` Open note · `<leader>oq` Quick switch
 - `<leader>os` Search notes · `<leader>of` Follow link · `<leader>ob` Backlinks
-- `<leader>ot` / `oy` / `oT` Today / Yesterday / Tomorrow's daily note
+- `<leader>ot` / `oy` / `oT` Today / Yesterday / Tomorrow's daily note (`10-private/daily/`)
 - `<leader>od` Daily notes list · `<leader>oO` Tags · `<leader>ow` Switch workspace
 - `<leader>or` Rename · `<leader>ol` Links · `<leader>oe` Extract note
 - `<leader>oc` Toggle checkbox
 
-Vault navigation (hardcoded `:edit` shortcuts):
-- `<leader>oi` Inbox · `<leader>oD` Main Dashboard
-- `<leader>op` Professional Dashboard · `<leader>oh` Hobby Dashboard
+Vault hubs:
+- `<leader>oS` START · `<leader>oR` README · `<leader>oi` Inbox
+- `<leader>o1` Private · `<leader>o2` Professional · `<leader>o3` Projects
 
-Human/agent split (see above):
-- `<leader>oa` Open the AI drafts inbox (`inbox/ai-drafts/`) — your review queue
-- `<leader>oH` Open the AI decision-history index
-- `<leader>oP` Open `KNOWLEDGE_POLICY.md`
-- `<leader>oC` Open `CLAUDE.md` (agent context)
-- `<leader>oV` Open `public/README.md`
+Agent memory:
+- `<leader>oa` Current state (`ai/README.md`)
+- `<leader>oj` Today's agent journal
+- `<leader>oH` Decision log (`ai/decisions/INDEX.md`)
+- `<leader>oP` `KNOWLEDGE_POLICY.md` · `<leader>oC` `AGENTS.md`
 
 ## 🤖 OpenCode agent (`<leader>A...`)
 
 - `<leader>Aa` Ask OpenCode about the current buffer/selection
 - `<leader>As` Select an OpenCode action
 
-These are separate from the `<leader>o` Obsidian group to avoid collisions.
+Useful in the vault: `/vault-update` (refresh START, GitHub issues, tasks, agent memory) and
+`/review-knowledge`. These are separate from the `<leader>o` Obsidian group to avoid collisions.
 
 ## 📝 Daily workflow
 
-1. Capture first in `inbox/` or a daily note — organize later.
-2. When OpenCode does substantive work that produces durable knowledge, it
-   drafts a note in `inbox/ai-drafts/` (and a decision record in
-   `inbox/ai-drafts/decision-history/` for confirmed decisions/preferences).
-3. During your review pass, open `<leader>oa` / `<leader>oH`, read the drafts,
-   and either promote them (move + re-author as human-reviewed) or discard.
+1. Open START (`<leader>oS`): today's "Now" tasks, GitHub issues, active projects.
+2. Capture in `00-inbox/` or today's daily note — organize later, or let `vault-keeper` sort it.
+3. Check what agents did with `<leader>oa` / `<leader>oj`; their reasons are in `<leader>oH`.
